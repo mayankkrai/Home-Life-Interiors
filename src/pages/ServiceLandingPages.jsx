@@ -92,7 +92,7 @@ const landingPages = {
     title: "Wallpaper for Homes in Noida NCR",
     intro:
       "Explore wallpaper for bedrooms, living rooms, and feature walls, supplied to retail customers with optional home measurement and installation across Noida NCR.",
-    image: "/assets/interiors/project-living-room.jpg",
+    image: "/assets/interiors/living-room.jpg",
     imageAlt: "Living room feature wall by Home Life Interiors in Noida NCR",
     sectionTitle: "Choose wallpaper with practical support",
     sectionCopy:
@@ -158,6 +158,9 @@ function ServiceLandingPage({ page }) {
               {page.sectionTitle}
             </h2>
             <p className="body-copy">{page.sectionCopy}</p>
+            {page !== landingPages.wallpaper && (
+              <a className="btn btn-gold plan-link" href={page === landingPages.modularKitchen ? "/?room=kitchen#estimate" : page === landingPages.roomInteriors ? "/?room=bed#estimate" : "/#estimate"}>Estimate my budget ↗</a>
+            )}
             <p className="service-area-note landing-service-area">
               Serving {siteConfig.serviceAreas.join(", ")}.
             </p>
