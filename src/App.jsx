@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Estimator from "./components/Estimator";
-import Gallery, { Ideas, collection } from "./components/Gallery";
+import RoomComparison from "./components/RoomComparison";
+import Gallery, { Ideas } from "./components/Gallery";
 import ConsultationForm from "./components/ConsultationForm";
 import FloatingContacts from "./components/FloatingContacts";
 import SiteFooter from "./components/SiteFooter";
@@ -24,9 +25,6 @@ const testimonials = [
 ];
 
 function Hero() {
-  const slides = [collection[4], collection[1], collection[2]];
-  const [slide, setSlide] = useState(0);
-  const item = slides[slide];
   return (
     <section className="atelier">
       <div className="hero-copy">
@@ -38,14 +36,7 @@ function Hero() {
           <a href="#ideas" className="under">Browse room ideas</a>
         </div>
       </div>
-      <div className="hero-photo">
-        <img src={item.image} alt={item.alt} fetchPriority="high" />
-        <div className="slide-tools">
-          <button aria-label="Previous room" onClick={() => setSlide((slide + 2) % 3)}>←</button>
-          <span aria-live="polite">0{slide+1} &nbsp; / &nbsp; {item.type}</span>
-          <button aria-label="Next room" onClick={() => setSlide((slide + 1) % 3)}>→</button>
-        </div>
-      </div>
+      <RoomComparison />
     </section>
   );
 }

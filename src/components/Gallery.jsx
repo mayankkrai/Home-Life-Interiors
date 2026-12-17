@@ -45,7 +45,7 @@ function Viewer({ list, ideas = false, onChoose }) {
         <img src={current.image} alt={current.alt} loading="lazy" />
         <div className="viewer-foot">
           <button aria-label="Previous project" onClick={() => move(-1)}>←</button>
-          <div aria-live="polite">{current.title}<small>{ideas ? "AI design idea" : current.type} · {index + 1} / {list.length}</small>{ideas && choose(current)}</div>
+          <div aria-live="polite">{current.title}<small>{current.type} · {index + 1} / {list.length}</small>{ideas && choose(current)}</div>
           <button aria-label="Next project" onClick={() => move(1)}>→</button>
         </div>
         <FloatingContacts />
@@ -71,7 +71,7 @@ export function Ideas({ onChoose }) {
       <div className="container">
         <p className="kicker">Design library &nbsp; / &nbsp; 27 ideas</p>
         <h2 id="ideas-title">Find your room style</h2>
-        <p className="caption">Explore AI-generated design ideas, then estimate a room using your measurements.</p>
+        <p className="caption">Choose a style and enter your room measurements for a cost estimate.</p>
         <div className="filters">
           <div role="group" aria-label="Room type">
             {Object.entries(rooms).map(([id, label]) => <button key={id} aria-pressed={room === id} onClick={() => setRoom(id)}>{label}</button>)}

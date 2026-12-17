@@ -124,10 +124,7 @@ export default function Estimator({ initial = {} }) {
             </fieldset>
           </div>
           <aside className="budget">
-            <div className="finish-image">
-              <img src={ideaImage(type, reference ? style : finish * 3 + 1)} alt={reference || rooms[type] + " design idea"} loading="lazy" />
-              <span>AI finish inspiration</span>
-            </div>
+            <img src={ideaImage(type, reference ? style : finish * 3 + 1)} alt={reference || rooms[type] + " design idea"} loading="lazy" />
             <div className="budget-body">
               <p className="kicker">Sample rates · {project} · {finishes[finish]}</p>
               {reference && <p className="reference">Design idea · {reference}</p>}
